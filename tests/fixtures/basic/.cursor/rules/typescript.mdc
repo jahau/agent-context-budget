@@ -1,0 +1,8 @@
+---
+description: TypeScript rules
+globs:
+  - "src/**/*.ts"
+  - "src/**/*.tsx"
+alwaysApply: false
+---
+No default exports.

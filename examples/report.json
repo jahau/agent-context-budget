@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "agent-context-budget",
+    "version": "0.1.0"
+  },
+  "root": ".",
+  "settings": {
+    "max_depth": 16,
+    "max_entries": 100000,
+    "max_file_bytes": 1048576,
+    "default_excludes": true,
+    "include": [
+      "docs/ai/*.md"
+    ],
+    "exclude": []
+  },
+  "token_estimate": {
+    "method": "characters-per-token",
+    "chars_per_token": 4.0,
+    "note": "Token counts are estimates (ceil(characters / chars_per_token)), not the output of any model's tokenizer."
+  },
+  "summary": {
+    "entries_scanned": 28,
+    "all": {
+      "files": 14,
+      "bytes": 3140,
+      "lines": 75,
+      "characters": 3140,
+      "estimated_tokens": 790
+    },
+    "by_load": {
+      "always": {
+        "files": 4,
+        "bytes": 1260,
+        "lines": 27,
+        "characters": 1260,
+        "estimated_tokens": 317
+      },
+      "conditional": {
+        "files": 9,
+        "bytes": 1718,
+        "lines": 44,
+        "characters": 1718,
+        "estimated_tokens": 432
+      },
+      "manual": {
+        "files": 0,
+        "bytes": 0,
+        "lines": 0,
+        "characters": 0,
+        "estimated_tokens": 0
+      },
+      "unknown": {
+        "files": 1,
+        "bytes": 162,
+        "lines": 4,
+        "characters": 162,
+        "estimated_tokens": 41
+      }
+    },
+    "by_family": [
+      {
+        "family": "agents-md",
+        "all": {
+          "files": 6,
+          "bytes": 1313,
+          "lines": 28,
+          "characters": 1313,
+          "estimated_tokens": 330
+        },
+        "always": {
+          "files": 1,
+          "bytes": 489,
+          "lines": 8,
+          "characters": 489,
+          "estimated_tokens": 123
+        }
+      },
+      {
+        "family": "claude",
+        "all": {
+          "files": 2,
+          "bytes": 466,
+          "lines": 11,
+          "characters": 466,
+          "estimated_tokens": 117
+        },
+        "always": {
+          "files": 1,
+          "bytes": 298,
+          "lines": 7,
+          "characters": 298,
+          "estimated_tokens": 75
+        }
+      },
+      {
+        "family": "copilot",
+        "all": {
+          "files": 2,
+          "bytes": 484,
+          "lines": 11,
+          "characters": 484,
+          "estimated_tokens": 122
+        },
+        "always": {
+          "files": 1,
+          "bytes": 263,
+          "lines": 6,
+          "characters": 263,
+          "estimated_tokens": 66
+        }
+      },
+      {
+        "family": "cursor",
+        "all": {
+          "files": 3,
+          "bytes": 715,
+          "lines": 21,
+          "characters": 715,
+          "estimated_tokens": 180
+        },
+        "always": {
+          "files": 1,
+          "bytes": 210,
+          "lines": 6,
+          "characters": 210,
+          "estimated_tokens": 53
+        }
+      },
+      {
+        "family": "custom",
+        "all": {
+          "files": 1,
+          "bytes": 162,
+          "lines": 4,
+          "characters": 162,
+          "estimated_tokens": 41
+        },
+        "always": {
+          "files": 0,
+          "bytes": 0,
+          "lines": 0,
+          "characters": 0,
+          "estimated_tokens": 0
+        }
+      }
+    ],
+    "duplicate_overhead": {
+      "bytes": 336,
+      "estimated_tokens": 84
+    },
+    "load_note": "Load hints come from file-naming conventions and front matter, not from observing an agent; each agent reads only its own instruction files."
+  },
+  "files": [
+    {
+      "path": ".cursor/rules/house-style.mdc",
+      "kind": "cursor-rule",
+      "family": "cursor",
+      "load": "always",
+      "load_reason": "always-apply",
+      "frontmatter": "valid",
+      "bytes": 210,
+      "lines": 6,
+      "characters": 210,
+      "estimated_tokens": 53,
+      "invalid_utf8": false,
+      "sha256": "2ceda029f7f01915a7d55a85a6934c0e517004484e92f693b292664b64e56b86",
+      "duplicate_group": null,
+      "possible_imports": null
+    },
+    {
+      "path": ".cursor/rules/release-checklist.mdc",
+      "kind": "cursor-rule",
+      "family": "cursor",
+      "load": "conditional",
+      "load_reason": "description",
+      "frontmatter": "valid",
+      "bytes": 263,
+      "lines": 8,
+      "characters": 263,
+      "estimated_tokens": 66,
+      "invalid_utf8": false,
+      "sha256": "7b9218a9892df1d150cc0a7b046c2d06c7eb48c8b1e4bf4226467b3010c91ef6",
+      "duplicate_group": null,
+      "possible_imports": null
+    },
+    {
+      "path": ".cursor/rules/sql.mdc",
+      "kind": "cursor-rule",
+      "family": "cursor",
+      "load": "conditional",
+      "load_reason": "globs",
+      "frontmatter": "valid",
+      "bytes": 242,
+      "lines": 7,
+      "characters": 242,
+      "estimated_tokens": 61,
+      "invalid_utf8": false,
+      "sha256": "1c1d30bc1109f8775042cd9544b81c88d59d981946f0e2805f33487d666bab54",
+      "duplicate_group": null,
+      "possible_imports": null
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "kind": "copilot-instructions",
+      "family": "copilot",
+      "load": "always",
+      "load_reason": "repository-wide",
+      "frontmatter": "none",
+      "bytes": 263,
+      "lines": 6,
+      "characters": 263,
+      "estimated_tokens": 66,
+      "invalid_utf8": false,
+      "sha256": "2c23b0a38ebc29f5bcc840df5c775f145bf84aae4e4a001696ccb1bf797cdf01",
+      "duplicate_group": null,
+      "possible_imports": null
+    },
+    {
+      "path": ".github/instructions/frontend.instructions.md",
+      "kind": "copilot-path-instructions",
+      "family": "copilot",
+      "load": "conditional",
+      "load_reason": "apply-to",
+      "frontmatter": "valid",
+      "bytes": 221,
+      "lines": 5,
+      "characters": 221,
+      "estimated_tokens": 56,
+      "invalid_utf8": false,
+      "sha256": "277f750761a7f22e72382c87b8ddc5d2ba699a79ffc1cc7d1dbc1171dc6017d7",
+      "duplicate_group": null,
+      "possible_imports": null
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "agents-md",
+      "family": "agents-md",
+      "load": "always",
+      "load_reason": "root-file",
+      "frontmatter": "none",
+      "bytes": 489,
+      "lines": 8,
+      "characters": 489,
+      "estimated_tokens": 123,
+      "invalid_utf8": false,
+      "sha256": "ff9bc7acd176797234ad3150110a0caca7fccb5818a8e33f96162230d94138e5",
+      "duplicate_group": null,
+      "possible_imports": null
+    },
+    {
+      "path": "CLAUDE.md",
+      "kind": "claude-md",
+      "family": "claude",
+      "load": "always",
+      "load_reason": "root-file",
+      "frontmatter": "none",
+      "bytes": 298,
+      "lines": 7,
+      "characters": 298,
+      "estimated_tokens": 75,
+      "invalid_utf8": false,
+      "sha256": "c373c4840e905aa82a6a253c96e9e4993a0d6f6976d4aec043f903a2d2f287a7",
+      "duplicate_group": null,
+      "possible_imports": 2
+    },
+    {
+      "path": "docs/ai/review-guide.md",
+      "kind": "custom",
+      "family": "custom",
+      "load": "unknown",
+      "load_reason": "included",
+      "frontmatter": "none",
+      "bytes": 162,
+      "lines": 4,
+      "characters": 162,
+      "estimated_tokens": 41,
+      "invalid_utf8": false,
+      "sha256": "f13e68f545a5be904a51a82af57e1960e901de4ba1388802d41f551166c2f0ee",
+      "duplicate_group": null,
+      "possible_imports": null
+    },
+    {
+      "path": "libs/payments/AGENTS.md",
+      "kind": "agents-md",
+      "family": "agents-md",
+      "load": "conditional",
+      "load_reason": "nested-directory",
+      "frontmatter": "none",
+      "bytes": 161,
+      "lines": 4,
+      "characters": 161,
+      "estimated_tokens": 41,
+      "invalid_utf8": false,
+      "sha256": "da83eb6ca5aa8fb810056e591744b29cb21affcb047a05290160d674c6339008",
+      "duplicate_group": null,
+      "possible_imports": null
+    },
+    {
+      "path": "libs/shared/AGENTS.md",
+      "kind": "agents-md",
+      "family": "agents-md",
+      "load": "conditional",
+      "load_reason": "nested-directory",
+      "frontmatter": "none",
+      "bytes": 168,
+      "lines": 4,
+      "characters": 168,
+      "estimated_tokens": 42,
+      "invalid_utf8": false,
+      "sha256": "74aa0d3155291d566f026c4f6032ebd1740c294c2aa99c955dcf732855e3554c",
+      "duplicate_group": 1,
+      "possible_imports": null
+    },
+    {
+      "path": "services/api/AGENTS.md",
+      "kind": "agents-md",
+      "family": "agents-md",
+      "load": "conditional",
+      "load_reason": "nested-directory",
+      "frontmatter": "none",
+      "bytes": 168,
+      "lines": 4,
+      "characters": 168,
+      "estimated_tokens": 42,
+      "invalid_utf8": false,
+      "sha256": "74aa0d3155291d566f026c4f6032ebd1740c294c2aa99c955dcf732855e3554c",
+      "duplicate_group": 1,
+      "possible_imports": null
+    },
+    {
+      "path": "services/web/AGENTS.md",
+      "kind": "agents-md",
+      "family": "agents-md",
+      "load": "conditional",
+      "load_reason": "nested-directory",
+      "frontmatter": "none",
+      "bytes": 168,
+      "lines": 4,
+      "characters": 168,
+      "estimated_tokens": 42,
+      "invalid_utf8": false,
+      "sha256": "ae83294cd69dd865c63c25f74b3a1463cfe4a07ee314f9bd1632291ccde7f948",
+      "duplicate_group": 2,
+      "possible_imports": null
+    },
+    {
+      "path": "services/web/CLAUDE.md",
+      "kind": "claude-md",
+      "family": "claude",
+      "load": "conditional",
+      "load_reason": "nested-directory",
+      "frontmatter": "none",
+      "bytes": 168,
+      "lines": 4,
+      "characters": 168,
+      "estimated_tokens": 42,
+      "invalid_utf8": false,
+      "sha256": "ae83294cd69dd865c63c25f74b3a1463cfe4a07ee314f9bd1632291ccde7f948",
+      "duplicate_group": 2,
+      "possible_imports": 0
+    },
+    {
+      "path": "services/worker/AGENTS.md",
+      "kind": "agents-md",
+      "family": "agents-md",
+      "load": "conditional",
+      "load_reason": "nested-directory",
+      "frontmatter": "none",
+      "bytes": 159,
+      "lines": 4,
+      "characters": 159,
+      "estimated_tokens": 40,
+      "invalid_utf8": false,
+      "sha256": "79219fc4df0708e33694eabc25421997894f63aa535bc82c288bbbaeed99af92",
+      "duplicate_group": null,
+      "possible_imports": null
+    }
+  ],
+  "duplicates": [
+    {
+      "group": 1,
+      "sha256": "74aa0d3155291d566f026c4f6032ebd1740c294c2aa99c955dcf732855e3554c",
+      "bytes": 168,
+      "estimated_tokens": 42,
+      "paths": [
+        "libs/shared/AGENTS.md",
+        "services/api/AGENTS.md"
+      ]
+    },
+    {
+      "group": 2,
+      "sha256": "ae83294cd69dd865c63c25f74b3a1463cfe4a07ee314f9bd1632291ccde7f948",
+      "bytes": 168,
+      "estimated_tokens": 42,
+      "paths": [
+        "services/web/AGENTS.md",
+        "services/web/CLAUDE.md"
+      ]
+    }
+  ],
+  "skipped": [],
+  "warnings": [],
+  "budget": null
+}

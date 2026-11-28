@@ -1,0 +1,6 @@
+---
+description: House style
+alwaysApply: true
+---
+<!-- Synthetic demo content for agent-context-budget. Not real project instructions. -->
+Use descriptive names. Keep functions under 40 lines where practical.

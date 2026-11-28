@@ -1,0 +1,45 @@
+agent-context-budget 0.1.0
+Root: .  Instruction files: 14  Skipped: 0  Entries scanned: 28
+
+PATH                                           KIND                       LOAD         BYTES  LINES  ~TOKENS
+.cursor/rules/house-style.mdc                  cursor-rule                always         210      6       53
+.cursor/rules/release-checklist.mdc            cursor-rule                conditional    263      8       66
+.cursor/rules/sql.mdc                          cursor-rule                conditional    242      7       61
+.github/copilot-instructions.md                copilot-instructions       always         263      6       66
+.github/instructions/frontend.instructions.md  copilot-path-instructions  conditional    221      5       56
+AGENTS.md                                      agents-md                  always         489      8      123
+CLAUDE.md                                      claude-md                  always         298      7       75
+docs/ai/review-guide.md                        custom                     unknown        162      4       41
+libs/payments/AGENTS.md                        agents-md                  conditional    161      4       41
+libs/shared/AGENTS.md [dup 1]                  agents-md                  conditional    168      4       42
+services/api/AGENTS.md [dup 1]                 agents-md                  conditional    168      4       42
+services/web/AGENTS.md [dup 2]                 agents-md                  conditional    168      4       42
+services/web/CLAUDE.md [dup 2]                 claude-md                  conditional    168      4       42
+services/worker/AGENTS.md                      agents-md                  conditional    159      4       40
+
+Totals by load hint
+  LOAD         FILES  BYTES  LINES  ~TOKENS
+  always           4   1260     27      317
+  conditional      9   1718     44      432
+  unknown          1    162      4       41
+  all             14   3140     75      790
+
+By family
+  FAMILY     FILES  ~TOKENS  ALWAYS ~TOKENS
+  agents-md      6      330             123
+  claude         2      117              75
+  copilot        2      122              66
+  cursor         3      180              53
+  custom         1       41               0
+
+Exact duplicates (identical bytes; extra copies: 336 bytes, ~84 tokens)
+  dup 1: 2 files, 168 bytes each, sha256 74aa0d315529
+    libs/shared/AGENTS.md
+    services/api/AGENTS.md
+  dup 2: 2 files, 168 bytes each, sha256 ae83294cd69d
+    services/web/AGENTS.md
+    services/web/CLAUDE.md
+
+~TOKENS = ceil(characters / 4.0): an estimate, not the output of any model's tokenizer.
+Actual context use depends on the agent, the model's tokenizer and what the agent loads in a session.
+Load hints come from file-naming conventions and front matter, not from observing an agent; each agent reads only its own instruction files.
