@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+  TESTINGPLATFORM_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore (locked)
+        run: dotnet restore --locked-mode
+      - name: Build (warnings are errors)
+        run: dotnet build -c Release --no-restore -warnaserror
+      - name: Test
+        run: dotnet test -c Release --no-build
+
+  checks:
+    name: format, dependencies, determinism, examples, packaging
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore --locked-mode
+      - name: Formatting
+        run: dotnet format --verify-no-changes --no-restore
+      - name: No runtime package dependencies (see docs/license-review.md)
+        run: |
+          if grep -q "<PackageReference" src/AgentContextBudget/AgentContextBudget.csproj; then
+            echo "The CLI gained a package dependency; review its licence in docs/license-review.md."
+            exit 1
+          fi
+          python3 - <<'EOF'
+          import json, sys
+          deps = json.load(open("src/AgentContextBudget/packages.lock.json"))["dependencies"]["net10.0"]
+          if deps:
+              sys.exit(f"Unexpected runtime dependencies: {sorted(deps)}")
+          EOF
+      - name: Build
+        run: dotnet build src/AgentContextBudget -c Release --no-restore
+      - name: Same input gives byte-identical output
+        run: |
+          tool=src/AgentContextBudget/bin/Release/net10.0/agent-context-budget.dll
+          for i in 1 2 3; do
+            dotnet "$tool" tests/fixtures/basic --include 'docs/ai/*.md' --format json >"run$i.json"
+            dotnet "$tool" tests/fixtures/basic --include 'docs/ai/*.md' >"run$i.txt"
+          done
+          cmp run1.json run2.json && cmp run2.json run3.json
+          cmp run1.txt run2.txt && cmp run2.txt run3.txt
+      - name: Committed example reports are current
+        run: |
+          sh scripts/update-examples.sh
+          git diff --exit-code -- examples/
+      - name: Package installs as a .NET tool
+        run: |
+          dotnet pack src/AgentContextBudget -c Release --no-restore -o "$RUNNER_TEMP/nupkg"
+          dotnet tool install --tool-path "$RUNNER_TEMP/tools" AgentContextBudget --add-source "$RUNNER_TEMP/nupkg" --version 0.1.0
+          "$RUNNER_TEMP/tools/agent-context-budget" --version
+          "$RUNNER_TEMP/tools/agent-context-budget" examples/demo-repo --max-tokens 1000
+
+  ci:
+    name: ci
+    if: always()
+    needs: [test, checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All jobs passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for r in $RESULTS; do [ "$r" = "success" ] || exit 1; done

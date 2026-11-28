@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>agent-context-budget</AssemblyName>
+    <RootNamespace>AgentContextBudget</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>agent-context-budget</ToolCommandName>
+    <PackageId>AgentContextBudget</PackageId>
+    <Description>Inventories AI coding-agent instruction files and reports byte, line and estimated token counts. Local-first and read-only.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>ai;agents;agents-md;claude;copilot;cursor;context;cli</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\schemas\report-v1.schema.json" LogicalName="report-v1.schema.json" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="AgentContextBudget.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AgentContextBudget/AgentContextBudget.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgentContextBudget.Tests/AgentContextBudget.Tests.csproj" />
+  </Folder>
+</Solution>

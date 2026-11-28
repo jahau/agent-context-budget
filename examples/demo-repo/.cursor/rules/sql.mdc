@@ -1,0 +1,7 @@
+---
+description: SQL migrations
+globs: services/**/migrations/*.sql
+alwaysApply: false
+---
+<!-- Synthetic demo content for agent-context-budget. Not real project instructions. -->
+Every migration needs a rollback script with the same number.

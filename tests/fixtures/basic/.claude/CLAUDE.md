@@ -1,0 +1,1 @@
+Shared Claude settings note.
