@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jahau/agent-context-budget/blob/main/schemas/report-v1.schema.json",
+  "title": "agent-context-budget report",
+  "description": "Report schema version 1.x. Minor versions only add optional properties; a breaking change gets a new schema file and major version. Token counts are estimates, not tokenizer output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tool", "root", "settings", "token_estimate", "summary", "files", "duplicates", "skipped", "warnings", "budget"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "agent-context-budget" },
+        "version": { "type": "string" }
+      }
+    },
+    "root": { "const": "." },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_depth", "max_entries", "max_file_bytes", "default_excludes", "include", "exclude"],
+      "properties": {
+        "max_depth": { "type": "integer", "minimum": 0 },
+        "max_entries": { "type": "integer", "minimum": 1 },
+        "max_file_bytes": { "type": "integer", "minimum": 1 },
+        "default_excludes": { "type": "boolean" },
+        "include": { "type": "array", "items": { "type": "string" } },
+        "exclude": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "token_estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "chars_per_token", "note"],
+      "properties": {
+        "method": { "const": "characters-per-token" },
+        "chars_per_token": { "type": "number", "minimum": 1, "maximum": 16 },
+        "note": { "type": "string" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entries_scanned", "all", "by_load", "by_family", "duplicate_overhead", "load_note"],
+      "properties": {
+        "entries_scanned": { "type": "integer", "minimum": 0 },
+        "all": { "$ref": "#/$defs/totals" },
+        "by_load": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["always", "conditional", "manual", "unknown"],
+          "properties": {
+            "always": { "$ref": "#/$defs/totals" },
+            "conditional": { "$ref": "#/$defs/totals" },
+            "manual": { "$ref": "#/$defs/totals" },
+            "unknown": { "$ref": "#/$defs/totals" }
+          }
+        },
+        "by_family": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["family", "all", "always"],
+            "properties": {
+              "family": { "$ref": "#/$defs/family" },
+              "all": { "$ref": "#/$defs/totals" },
+              "always": { "$ref": "#/$defs/totals" }
+            }
+          }
+        },
+        "duplicate_overhead": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bytes", "estimated_tokens"],
+          "properties": {
+            "bytes": { "type": "integer", "minimum": 0 },
+            "estimated_tokens": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "load_note": { "type": "string" }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind", "family", "load", "load_reason", "frontmatter", "bytes", "lines", "characters", "estimated_tokens", "invalid_utf8", "sha256", "duplicate_group", "possible_imports"],
+        "properties": {
+          "path": { "type": "string", "description": "Relative to the scan root, '/'-separated." },
+          "kind": { "enum": ["agents-md", "claude-md", "claude-local-md", "claude-dir-md", "copilot-instructions", "copilot-path-instructions", "cursor-rule", "cursor-legacy-rules", "custom"] },
+          "family": { "$ref": "#/$defs/family" },
+          "load": { "enum": ["always", "conditional", "manual", "unknown"] },
+          "load_reason": { "enum": ["root-file", "nested-directory", "repository-wide", "apply-to", "no-apply-to", "always-apply", "globs", "description", "no-activation", "malformed-frontmatter", "included"] },
+          "frontmatter": { "enum": ["none", "valid", "malformed"] },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "lines": { "type": "integer", "minimum": 0 },
+          "characters": { "type": "integer", "minimum": 0 },
+          "estimated_tokens": { "type": "integer", "minimum": 0 },
+          "invalid_utf8": { "type": "boolean" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "duplicate_group": { "type": ["integer", "null"], "minimum": 1 },
+          "possible_imports": { "type": ["integer", "null"], "minimum": 0, "description": "CLAUDE.md files only: @path references counted, never followed." }
+        }
+      }
+    },
+    "duplicates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["group", "sha256", "bytes", "estimated_tokens", "paths"],
+        "properties": {
+          "group": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "estimated_tokens": { "type": "integer", "minimum": 0 },
+          "paths": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "reason", "bytes"],
+        "properties": {
+          "path": { "type": "string" },
+          "reason": { "enum": ["too-large", "binary", "symlink", "unreadable", "unreadable-directory"] },
+          "bytes": { "type": ["integer", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "enum": ["entry-limit", "depth-limit"] },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "budget": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scope", "max_tokens", "estimated_tokens", "exceeded"],
+          "properties": {
+            "scope": { "enum": ["always", "all"] },
+            "max_tokens": { "type": "integer", "minimum": 0 },
+            "estimated_tokens": { "type": "integer", "minimum": 0 },
+            "exceeded": { "type": "boolean" }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "family": { "enum": ["agents-md", "claude", "copilot", "cursor", "custom"] },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "bytes", "lines", "characters", "estimated_tokens"],
+      "properties": {
+        "files": { "type": "integer", "minimum": 0 },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "lines": { "type": "integer", "minimum": 0 },
+        "characters": { "type": "integer", "minimum": 0 },
+        "estimated_tokens": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
