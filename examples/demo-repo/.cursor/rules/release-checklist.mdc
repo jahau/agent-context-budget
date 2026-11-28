@@ -1,0 +1,8 @@
+---
+description: Release checklist, attach when preparing a release
+alwaysApply: false
+---
+<!-- Synthetic demo content for agent-context-budget. Not real project instructions. -->
+1. Update CHANGELOG.md.
+2. Tag the release commit.
+3. Ask a maintainer to publish.
