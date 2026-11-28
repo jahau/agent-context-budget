@@ -1,0 +1,6 @@
+# Keep sources, golden files and examples LF on every platform so output is byte-identical.
+* text=auto eol=lf
+*.png binary
+# Test fixtures and the demo repository keep their exact bytes (CRLF, BOM).
+tests/fixtures/** -text -diff
+examples/demo-repo/** -text -diff

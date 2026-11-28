@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+artifacts/
+nupkg/
+TestResults/
+*.binlog
+
+# IDE and OS files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
