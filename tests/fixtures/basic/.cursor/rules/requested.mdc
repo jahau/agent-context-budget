@@ -1,0 +1,5 @@
+---
+description: Database migration checklist
+alwaysApply: false
+---
+Check that every migration has a rollback.
