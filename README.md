@@ -1,6 +1,8 @@
 # agent-context-budget
 
 [![CI](https://github.com/jahau/agent-context-budget/actions/workflows/ci.yml/badge.svg)](https://github.com/jahau/agent-context-budget/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jahau/agent-context-budget)](https://github.com/jahau/agent-context-budget/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A local-first .NET command-line tool that inventories the instruction files AI coding agents read
 from a repository (`AGENTS.md`, `CLAUDE.md`, GitHub Copilot instructions and Cursor rules) and
