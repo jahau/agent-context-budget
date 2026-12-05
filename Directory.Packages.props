@@ -1,6 +1,6 @@
 <Project>
   <!-- Test-only dependencies. The CLI itself has no package dependencies; see docs/license-review.md. -->
   <ItemGroup>
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 </Project>
